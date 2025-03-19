@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bucket_list/model/bucket_item.dart';
 
 class MainViewModel extends ChangeNotifier {
-  List<BucketItem> bucketList = List.of({BucketItem(name: "test 1", dueDate: DateTime.now()), BucketItem(name: "test 2", dueDate: DateTime.now())});
+  List<BucketItem> bucketList = List.empty();
 
   List<BucketItem> get items => bucketList;
 
