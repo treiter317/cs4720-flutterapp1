@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bucket_list/model/bucket_item.dart';
 
 class MainViewModel extends ChangeNotifier {
-  List<BucketItem> bucketList = List.empty();
+  List<BucketItem> bucketList = [];
 
   List<BucketItem> get items => bucketList;
 

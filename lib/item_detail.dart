@@ -13,21 +13,21 @@ class DetailPage extends StatefulWidget {
 
 class _DetailPageState extends State<DetailPage> {
   late DetailViewModel viewModel;
-  late TextEditingController _nameController;
+  late TextEditingController nameController;
 
   @override
   void initState() {
     super.initState();
     viewModel = DetailViewModel();
     viewModel.loadItem(widget.item);
-    _nameController = TextEditingController(text: viewModel.name);
+    nameController = TextEditingController(text: viewModel.name);
   }
 
   Future<void> _selectDueDate(BuildContext context) async {
     final picked = await showDatePicker(
       context: context,
       initialDate: viewModel.dueDate,
-      firstDate: DateTime(2000),
+      firstDate: DateTime.now(),
       lastDate: DateTime(2100),
     );
     if (picked != null) {
@@ -53,7 +53,7 @@ class _DetailPageState extends State<DetailPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             TextField(
-              controller: _nameController,
+              controller: nameController,
               decoration: const InputDecoration(labelText: 'Item Name'),
               onChanged: (newName) {
                 setState(() {

@@ -10,14 +10,14 @@ class CreatePage extends StatefulWidget {
 }
 
 class _CreatePageState extends State<CreatePage> {
-  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController nameController = TextEditingController();
   final CreateViewModel viewModel = CreateViewModel();
 
   Future<void> _selectDueDate(BuildContext context) async {
     final picked = await showDatePicker(
       context: context,
       initialDate: viewModel.dueDate,
-      firstDate: DateTime(2000),
+      firstDate: DateTime.now(),
       lastDate: DateTime(2100),
     );
     if (picked != null && picked != viewModel.dueDate) {
@@ -28,7 +28,7 @@ class _CreatePageState extends State<CreatePage> {
   }
 
   void _submitForm() {
-    if (_nameController.text.isNotEmpty) {
+    if (nameController.text.isNotEmpty) {
       final newItem = BucketItem(
         name: viewModel.name,
         dueDate: viewModel.dueDate,
@@ -54,7 +54,7 @@ class _CreatePageState extends State<CreatePage> {
           children: [
             // Name input field
             TextField(
-              controller: _nameController,
+              controller: nameController,
               decoration: const InputDecoration(labelText: 'Item Name'),
               onChanged: (newName) {
                 setState(() {

@@ -51,13 +51,27 @@ class _MyHomePageState extends State<MyHomePage> {
           listenable: viewModel, // Listen for changes
           builder: (context, child) {
             return viewModel.items.isEmpty
-                ? const Text("No items yet. Add some!")
-                : ListView.builder(
+                ? const Center(
+                    child: Padding(padding: EdgeInsets.all(16.0),
+                        child: Text(
+                          "Nothing in your bucket list yet. Add some below!",
+                          style: TextStyle(fontSize: 22),
+                          textAlign: TextAlign.center, // Centers the text within the Text widget
+                        ),
+                    )
+                  )
+                : ListView.separated(
+              padding: EdgeInsets.all(20),
+              scrollDirection: Axis.vertical,
               itemCount: viewModel.items.length,
+              separatorBuilder: (BuildContext context, int index) {
+                return SizedBox(height: 20);
+              },
               itemBuilder: (context, index) {
                 final item = viewModel.items[index];
                 return ListTile(
                   title: Text(item.name),
+                  tileColor: item.completed ? Colors.grey : Colors.grey[300],
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -95,7 +109,7 @@ class _MyHomePageState extends State<MyHomePage> {
                             viewModel.updateItem(index, updatedItem);
                           }
                         }
-                      )
+                      ),
                     ],
                   ),
                 );
